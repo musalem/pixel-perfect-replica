@@ -1,24 +1,104 @@
-# Pixel Perfect Replica
+# رمضان زمان
 
-Implement exactly the screenshot and nothing else
+## فكرة المشروع
 
-This project was built with [Lovable](https://lovable.dev).
+تجربة عربية باتجاه من اليمين إلى اليسار تستعيد أجواء التلفزيون المصري في ليالي رمضان. القنوات والبرامج والجداول بيانات توضيحية منظمة؛ لا يوجد بث حي أو جدول مواعيد حقيقي.
 
-## Build with Lovable
+## الموجود حالياً
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/0c3383ce-6461-4fe2-9c86-d01d6662eb46).
+- تلفزيون تفاعلي بست قنوات، مع تشغيل وإيقاف، اختيار القناة، الصوت والكتم، وضع ملء الشاشة وتأثيرات الشاشة.
+- دليل برامج للترتيب الاستكشافي، وليس جدول بث.
+- أرشيف قابل للبحث والتصفية حسب القناة والفترة، ومفضّلة تُحفظ في تخزين المتصفح.
+- يبقى اختيار القناة والبرنامج أثناء التنقل بين الصفحات في الجلسة الحالية.
+- تظهر حالة كل عنوان تلقائياً: متاح للمشاهدة، عينة توضيحية بلا رابط، أو رابط غير صالح.
+- تشغيل روابط يوتيوب وملفات MP4 آمنـة عبر HTTPS عند إضافتها إلى قائمة الروابط.
+- قائمة الروابط فارغة في النسخة الحالية؛ لذلك تبقى جميع العناوين عينات توضيحية.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## الصفحات
 
-## Development
+| المسار | المحتوى |
+| --- | --- |
+| `/` | التلفزيون والقنوات المختارة |
+| `/channels` | القنوات الست |
+| `/guide` | دليل البرامج التوضيحي |
+| `/archive` | الأرشيف والبحث والتصفية |
+| `/favorites` | العناوين المحفوظة على الجهاز |
+| `/about` | معلومات عن المشروع |
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## التقنيات
+
+React 19، وTanStack Start وTanStack Router، وTailwind CSS 4، وVite، وVitest. التطبيق واجهة أمامية فقط؛ لا توجد قاعدة بيانات أو خدمة خلفية.
+
+## التشغيل المحلي
+
+يلزم Node.js وnpm. بعد تنزيل المشروع:
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+يعرض Vite عنوان المعاينة المحلي بعد بدء التشغيل.
+
+## أوامر npm
+
+| الأمر | الاستخدام |
+| --- | --- |
+| `npm run dev` | تشغيل المعاينة المحلية |
+| `npm run build` | إنشاء نسخة الإنتاج |
+| `npm run build:dev` | إنشاء نسخة بوضع التطوير |
+| `npm run preview` | معاينة نسخة الإنتاج محلياً |
+| `npm run lint` | فحص قواعد التنسيق والأخطاء البرمجية |
+| `npm test` | تشغيل الاختبارات مرة واحدة |
+| `npm run test:watch` | تشغيل الاختبارات ومتابعة التغييرات |
+| `npm run format` | تنسيق الملفات باستخدام Prettier |
+
+## بنية الملفات
+
+```text
+src/
+  assets/ramadan-tv-room.webp       صورة التلفزيون والغرفة
+  components/ramadan/
+    ChannelSelection.tsx            الاختيار المشترك بين الصفحات
+    RamadanExperience.tsx           شاشات الموقع
+    VideoPlayer.tsx                 مشغل يوتيوب وMP4
+  data/
+    ramadan-tv.ts                   القنوات والبرامج ودليل التصفح
+    videos.ts                       روابط المشاهدة فقط
+  lib/video.ts                      تحليل الروابط وحالة كل عنوان
+  routes/                           صفحات الموقع وبياناتها الوصفية
+  test/                             اختبارات البيانات والروابط والاختيار
+  styles.css                        تنسيق الموقع
+public/                             الأيقونة وملف robots.txt
+```
+
+## إضافة برنامج
+
+1. أضف سجلاً إلى `PROGRAMS` في `src/data/ramadan-tv.ts` مع معرّف فريد، و`channelId` لقناة موجودة، والعنوان والوصف والفئة والفترة.
+2. اترك `originalYear: null` ما دام النوع الحالي لا يسجل سنة أصلية.
+3. يتكوّن ترتيب دليل القناة تلقائياً من سجلات البرامج المرتبطة بها.
+4. أضف أو عدّل اختبار البيانات في `src/test/ramadan-tv.test.ts` عند تغيير القائمة.
+
+## إضافة قناة
+
+1. أضف قناة إلى `CHANNELS` في `src/data/ramadan-tv.ts`، بمعرّف ورقم غير مستخدمين، واسم وفئة ووصف.
+2. اختر رمزاً من الأنواع الموجودة في `Channel["icon"]`؛ كل الرموز الحالية معرّفة في `ChannelMark` داخل `RamadanExperience.tsx`.
+3. أضف برامجها إلى `PROGRAMS` باستخدام معرّف القناة الجديد. تُنشأ قائمة الدليل تلقائياً.
+
+## إضافة رابط مشاهدة
+
+1. تأكد من امتلاك حق نشر الرابط أو إذن استخدامه.
+2. أضف الرابط في `src/data/videos.ts` تحت معرّف برنامج موجود، مثلاً:
+
+   ```ts
+   export const VIDEO_URLS = {
+     "drama-80": "https://www.youtube.com/watch?v=VIDEO_ID",
+   };
+   ```
+
+3. الروابط المقبولة هي روابط يوتيوب من صيغ `watch` و`youtu.be` و`shorts` و`embed`، أو رابط مباشر لملف MP4 عبر HTTPS. لا تضع روابط المشاهدة في ملفات أخرى.
+4. لا تضف رابطاً للبرنامج الذي لا تتوفر له مادة مصرح بها؛ سيبقى حينها عينة توضيحية. تُفحص الصيغة تلقائياً، بينما قد يظل فيديو صالح الصيغة غير قابل للتشغيل إذا قيّد مالكه التضمين.
+
+## مزامنة Lovable
+
+التزم بقواعد `AGENTS.md` عند العمل على المشروع. التغييرات على الفرع المتصل تُزامَن مع Lovable؛ لا تستخدم الدفع القسري ولا تعِد كتابة سجلّ منشور، بما في ذلك إعادة تأسيسه أو تعديل أو دمج commits منشورة.

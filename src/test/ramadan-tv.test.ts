@@ -1,14 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { CHANNELS, PROGRAMS, filterPrograms } from "@/data/ramadan-tv";
+import { VIDEO_URLS } from "@/data/videos";
+import { getProgramVideoStatus } from "@/lib/video";
 
 describe("Ramadan TV starter data", () => {
   it("starts with the six project-owned virtual channels", () => {
     expect(CHANNELS.map((channel) => channel.number)).toEqual(["01", "02", "03", "04", "05", "06"]);
   });
 
-  it("does not claim demo entries have playable or verified source material", () => {
+  it("keeps the initial video map empty and labels unlinked programs as demos", () => {
+    expect(VIDEO_URLS).toEqual({});
     expect(PROGRAMS.length).toBeGreaterThan(0);
-    expect(PROGRAMS.every((program) => program.availability === "demo" && program.source === null)).toBe(true);
+    expect(PROGRAMS.every((program) => getProgramVideoStatus(program.id) === "demo")).toBe(true);
   });
 
   it("filters archive items by historical era, channel, and Arabic search", () => {

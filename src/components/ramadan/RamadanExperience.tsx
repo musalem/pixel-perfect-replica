@@ -192,8 +192,6 @@ function TelevisionExperience() {
   const { selectedChannelId, selectedProgramId, selectChannel, selectProgram, tvPoweredOn, setTvPoweredOn } = useChannelSelection();
   const [volume, setVolume] = useState(4);
   const [muted, setMuted] = useState(false);
-  const [volume, setVolume] = useState(4);
-  const [muted, setMuted] = useState(false);
   const [infoVisible, setInfoVisible] = useState(true);
   const [effectsEnabled, setEffectsEnabled] = useState(true);
   const [messageVisible, setMessageVisible] = useState(false);
@@ -204,8 +202,6 @@ function TelevisionExperience() {
   const selectedProgram = PROGRAMS.find((item) => item.id === selectedProgramId && item.channelId === selectedChannelId);
   const videoSource = selectedProgram ? getProgramVideoSource(selectedProgram.id) : null;
   const channelVideoPrograms = PROGRAMS.filter((program) => program.channelId === selectedChannelId && getProgramVideoStatus(program.id) === "available");
-
-  if (!channel) return null;
 
   const moveChannel = (direction: number) => {
     const currentIndex = CHANNELS.findIndex((item) => item.id === selectedChannelId);
@@ -241,6 +237,8 @@ function TelevisionExperience() {
     return () => observer.disconnect();
   }, []);
 
+  if (!channel) return null;
+
   const playerIsVisible = tvPoweredOn && !messageVisible && videoSource !== null;
   const showPlayerInside = playerIsVisible && screenCanFitVideo;
   const showPlayerBelow = playerIsVisible && !screenCanFitVideo;
@@ -266,7 +264,7 @@ function TelevisionExperience() {
                 ) : showPlayerInside && videoSource ? (
                   <>
                     {effectsEnabled && videoSource.kind === "mp4" && <span className="crt-scanlines" aria-hidden="true" />}
-                    <div className="crt-player-inset"><VideoPlayer source={videoSource} volume={volume} muted={muted} placement="screen" /></div>
+                    <div className="crt-player-inset"><VideoPlayer key={selectedProgram?.id} source={videoSource} volume={volume} muted={muted} placement="screen" /></div>
                     {effectsEnabled && videoSource.kind === "mp4" && <span className="screen-vignette" aria-hidden="true" />}
                   </>
                 ) : (
@@ -290,7 +288,7 @@ function TelevisionExperience() {
       {showPlayerBelow && videoSource && (
         <section className="external-player-panel" aria-label="مشاهدة البرنامج" dir="rtl">
           <div className="external-player-heading"><strong>{selectedProgram?.title}</strong><span>المشاهدة على شاشة أكبر</span></div>
-          <VideoPlayer source={videoSource} volume={volume} muted={muted} placement="external" />
+          <VideoPlayer key={selectedProgram?.id} source={videoSource} volume={volume} muted={muted} placement="external" />
         </section>
       )}
 
@@ -365,7 +363,7 @@ function TelevisionPage() {
       </div>
       <section className="home-archive-prompt">
         <div className="prompt-icon"><Lamp size={27} /></div>
-        <div><span className="eyebrow">من الأرشيف</span><h2>ذكريات لسه بتلمّنا</h2><p>عناوين تجريبية بانتظار المواد الموثوقة والمصرح بها.</p></div>
+        <div><span className="eyebrow">من الأرشيف</span><h2>ذكريات لسه بتلمّنا</h2><p>حالة مشاهدة واضحة لكل عنوان في الأرشيف.</p></div>
         <Link to="/archive" className="text-link">افتح الأرشيف <ChevronLeft size={15} /></Link>
       </section>
     </main>
