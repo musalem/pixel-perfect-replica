@@ -7,7 +7,10 @@ export const Route = createFileRoute("/favorites")({
       { title: "المفضّلة | رمضان زمان" },
       { name: "description", content: "ارجع بسهولة إلى عناوين ذكرياتك المختارة في رمضان زمان." },
       { property: "og:title", content: "المفضّلة | رمضان زمان" },
-      { property: "og:description", content: "العناوين التي تحفظها من أرشيف الذكريات في مكان واحد." },
+      {
+        property: "og:description",
+        content: "العناوين التي تحفظها من أرشيف الذكريات في مكان واحد.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

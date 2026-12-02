@@ -24,7 +24,8 @@ export function ChannelSelectionProvider({ children }: { children: ReactNode }) 
 
     setSelectedChannelId(channelId);
     const firstPlayableProgram = PROGRAMS.find(
-      (program) => program.channelId === channelId && getProgramVideoStatus(program.id) === "available",
+      (program) =>
+        program.channelId === channelId && getProgramVideoStatus(program.id) === "available",
     );
     setSelectedProgramId(firstPlayableProgram?.id ?? null);
   }, []);
@@ -37,10 +38,13 @@ export function ChannelSelectionProvider({ children }: { children: ReactNode }) 
     setSelectedProgramId(program.id);
   }, []);
 
-  const tuneProgram = useCallback((programId: string) => {
-    selectProgram(programId);
-    setTvPoweredOn(true);
-  }, [selectProgram]);
+  const tuneProgram = useCallback(
+    (programId: string) => {
+      selectProgram(programId);
+      setTvPoweredOn(true);
+    },
+    [selectProgram],
+  );
 
   const value = useMemo(
     () => ({
@@ -55,7 +59,9 @@ export function ChannelSelectionProvider({ children }: { children: ReactNode }) 
     [selectedChannelId, selectedProgramId, tvPoweredOn, selectChannel, selectProgram, tuneProgram],
   );
 
-  return <ChannelSelectionContext.Provider value={value}>{children}</ChannelSelectionContext.Provider>;
+  return (
+    <ChannelSelectionContext.Provider value={value}>{children}</ChannelSelectionContext.Provider>
+  );
 }
 
 export function useChannelSelection() {

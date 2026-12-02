@@ -85,7 +85,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "تجربة تلفزيونية مصرية تستعيد دفء أمسيات رمضان القديمة." },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "رمضان زمان — تلفزيون الحكايات الرمضانية" },
-      { property: "og:description", content: "تجربة تلفزيونية مصرية تستعيد دفء أمسيات رمضان القديمة." },
+      {
+        property: "og:description",
+        content: "تجربة تلفزيونية مصرية تستعيد دفء أمسيات رمضان القديمة.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },

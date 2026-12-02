@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Project architecture
+
 - Keep the Ramadan TV first release frontend-only: structured channel, program, and schedule data live separately from the interactive experience, while browser storage holds visitor preferences; this keeps demo content replaceable without introducing backend setup.
 - Keep channel, program, and TV power selection in a root-level context so route changes preserve the viewing session.
 - Store all program video URLs in `src/data/videos.ts` and keep URL validation and playback separate from catalog metadata so authorized media can be maintained safely.

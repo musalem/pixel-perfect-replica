@@ -15,15 +15,11 @@ describe("Ramadan TV starter data", () => {
   });
 
   it("filters archive items by historical era, channel, and Arabic search", () => {
-    expect(filterPrograms(PROGRAMS, "الثمانينيات", "all", "").map((program) => program.id)).toEqual([
-      "drama-80",
-      "fawazeer-80",
-      "ads-80",
-      "music-80",
-    ]);
-    expect(filterPrograms(PROGRAMS, "all", "kids", "الأطفال").map((program) => program.id)).toEqual([
-      "kids-90",
-      "kids-2000",
-    ]);
+    expect(filterPrograms(PROGRAMS, "الثمانينيات", "all", "").map((program) => program.id)).toEqual(
+      ["drama-80", "fawazeer-80", "ads-80", "music-80"],
+    );
+    expect(filterPrograms(PROGRAMS, "all", "kids", "الأطفال").map((program) => program.id)).toEqual(
+      ["kids-90", "kids-2000"],
+    );
   });
 });

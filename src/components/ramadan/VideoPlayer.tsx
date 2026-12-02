@@ -72,7 +72,9 @@ function loadYouTubeApi(): Promise<YouTubeApi> {
       resolve(window.YT);
     };
 
-    let script = document.querySelector<HTMLScriptElement>('script[src="https://www.youtube.com/iframe_api"]');
+    let script = document.querySelector<HTMLScriptElement>(
+      'script[src="https://www.youtube.com/iframe_api"]',
+    );
     if (!script) {
       script = document.createElement("script");
       script.src = "https://www.youtube.com/iframe_api";
@@ -98,7 +100,12 @@ function youTubeErrorMessage(code: number): string {
   return "تعذّر تشغيل فيديو يوتيوب؛ تحقّق من الرابط والاتصال.";
 }
 
-function YouTubeVideo({ source, volume, muted, placement }: VideoPlayerProps & { source: Extract<ParsedVideoSource, { kind: "youtube" }> }) {
+function YouTubeVideo({
+  source,
+  volume,
+  muted,
+  placement,
+}: VideoPlayerProps & { source: Extract<ParsedVideoSource, { kind: "youtube" }> }) {
   const targetRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
   const volumeRef = useRef(volume);
@@ -114,41 +121,43 @@ function YouTubeVideo({ source, volume, muted, placement }: VideoPlayerProps & {
     setNeedsPlay(true);
     setError(null);
 
-    void loadYouTubeApi().then((api) => {
-      if (cancelled || !targetRef.current) return;
-      playerRef.current = new api.Player(targetRef.current, {
-        host: "https://www.youtube-nocookie.com",
-        videoId: source.videoId,
-        width: "100%",
-        height: "100%",
-        playerVars: {
-          autoplay: 1,
-          controls: 1,
-          enablejsapi: 1,
-          playsinline: 1,
-          rel: 0,
-          origin: window.location.origin,
-        },
-        events: {
-          onReady: (event) => {
-            event.target.setVolume(Math.round((volumeRef.current / 5) * 100));
-            if (mutedRef.current) event.target.mute();
-            else event.target.unMute();
-            event.target.playVideo();
-            readyTimer = window.setTimeout(() => setNeedsPlay(true), 1800);
+    void loadYouTubeApi()
+      .then((api) => {
+        if (cancelled || !targetRef.current) return;
+        playerRef.current = new api.Player(targetRef.current, {
+          host: "https://www.youtube-nocookie.com",
+          videoId: source.videoId,
+          width: "100%",
+          height: "100%",
+          playerVars: {
+            autoplay: 1,
+            controls: 1,
+            enablejsapi: 1,
+            playsinline: 1,
+            rel: 0,
+            origin: window.location.origin,
           },
-          onStateChange: (event) => {
-            if (event.data === api.PlayerState.PLAYING) {
-              if (readyTimer !== undefined) window.clearTimeout(readyTimer);
-              setNeedsPlay(false);
-            }
+          events: {
+            onReady: (event) => {
+              event.target.setVolume(Math.round((volumeRef.current / 5) * 100));
+              if (mutedRef.current) event.target.mute();
+              else event.target.unMute();
+              event.target.playVideo();
+              readyTimer = window.setTimeout(() => setNeedsPlay(true), 1800);
+            },
+            onStateChange: (event) => {
+              if (event.data === api.PlayerState.PLAYING) {
+                if (readyTimer !== undefined) window.clearTimeout(readyTimer);
+                setNeedsPlay(false);
+              }
+            },
+            onError: (event) => setError(youTubeErrorMessage(event.data)),
           },
-          onError: (event) => setError(youTubeErrorMessage(event.data)),
-        },
+        });
+      })
+      .catch(() => {
+        if (!cancelled) setError("تعذّر تحميل مشغل يوتيوب؛ تحقّق من الاتصال.");
       });
-    }).catch(() => {
-      if (!cancelled) setError("تعذّر تحميل مشغل يوتيوب؛ تحقّق من الاتصال.");
-    });
 
     return () => {
       cancelled = true;
@@ -167,9 +176,22 @@ function YouTubeVideo({ source, volume, muted, placement }: VideoPlayerProps & {
 
   return (
     <div className={`video-player video-player-${placement}`} dir="ltr">
-      <div className="video-player-frame"><div ref={targetRef} className="youtube-player-target" /></div>
-      {error ? <p className="video-player-error" role="alert" dir="rtl">{error}</p> : needsPlay ? (
-        <Button type="button" variant="outline" size="sm" className="video-play-button" onClick={() => playerRef.current?.playVideo()} dir="rtl">
+      <div className="video-player-frame">
+        <div ref={targetRef} className="youtube-player-target" />
+      </div>
+      {error ? (
+        <p className="video-player-error" role="alert" dir="rtl">
+          {error}
+        </p>
+      ) : needsPlay ? (
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="video-play-button"
+          onClick={() => playerRef.current?.playVideo()}
+          dir="rtl"
+        >
           تشغيل الفيديو
         </Button>
       ) : null}
@@ -177,7 +199,12 @@ function YouTubeVideo({ source, volume, muted, placement }: VideoPlayerProps & {
   );
 }
 
-function Mp4Video({ source, volume, muted, placement }: VideoPlayerProps & { source: Extract<ParsedVideoSource, { kind: "mp4" }> }) {
+function Mp4Video({
+  source,
+  volume,
+  muted,
+  placement,
+}: VideoPlayerProps & { source: Extract<ParsedVideoSource, { kind: "mp4" }> }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [needsPlay, setNeedsPlay] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -185,7 +212,10 @@ function Mp4Video({ source, volume, muted, placement }: VideoPlayerProps & { sou
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    void video.play().then(() => setNeedsPlay(false)).catch(() => setNeedsPlay(true));
+    void video
+      .play()
+      .then(() => setNeedsPlay(false))
+      .catch(() => setNeedsPlay(true));
     return () => {
       video.pause();
       video.removeAttribute("src");
@@ -213,8 +243,19 @@ function Mp4Video({ source, volume, muted, placement }: VideoPlayerProps & { sou
           onError={() => setError("تعذّر تشغيل ملف الفيديو؛ تحقّق من الرابط وصيغة MP4.")}
         />
       </div>
-      {error ? <p className="video-player-error" role="alert" dir="rtl">{error}</p> : needsPlay ? (
-        <Button type="button" variant="outline" size="sm" className="video-play-button" onClick={() => void videoRef.current?.play()} dir="rtl">
+      {error ? (
+        <p className="video-player-error" role="alert" dir="rtl">
+          {error}
+        </p>
+      ) : needsPlay ? (
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="video-play-button"
+          onClick={() => void videoRef.current?.play()}
+          dir="rtl"
+        >
           تشغيل الفيديو
         </Button>
       ) : null}

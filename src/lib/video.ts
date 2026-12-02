@@ -1,8 +1,6 @@
 import { VIDEO_URLS } from "@/data/videos";
 
-export type ParsedVideoSource =
-  | { kind: "youtube"; videoId: string }
-  | { kind: "mp4"; url: string };
+export type ParsedVideoSource = { kind: "youtube"; videoId: string } | { kind: "mp4"; url: string };
 
 export type ProgramVideoStatus = "available" | "demo" | "invalid";
 
